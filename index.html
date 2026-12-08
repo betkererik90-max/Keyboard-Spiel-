@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101525">
+  <meta name="description" content="Ein spielerisches Keyboard-Lernspiel: Töne hören, Notenfolgen spielen und mit Freunden teilen.">
+  <title>TonTasten – Dein Keyboard-Lernspiel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TonTasten Startseite"><span class="brand-mark" aria-hidden="true">♪</span> TonTasten</a>
+      <button class="share-button" id="share-button" type="button"><span aria-hidden="true">↗</span> Mit Freunden teilen</button>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">DEIN MUSIK-ABENTEUER</p>
+        <h1 id="page-title">Spiel dich schlau.</h1>
+        <p class="intro">Hör genau hin, finde die richtigen Tasten und werde zum Keyboard-Profi.</p>
+      </div>
+      <div class="note-art" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></div>
+    </section>
+
+    <section class="game-card" aria-label="Keyboard-Spiel">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">DEINE AUFGABE <span id="level-label">1 / 6</span></p>
+          <h2 id="prompt" aria-live="polite">Drücke: <span>C · D · E · F</span></h2>
+          <p class="hint">Die Tasten verraten ihre Namen nicht – du schaffst das!</p>
+        </div>
+        <button class="listen-button" id="listen-button" type="button" aria-label="Aufgabe anhören"><span aria-hidden="true">▶</span><span>Vorspielen</span></button>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite">Tippe die Tasten in der richtigen Reihenfolge an.</div>
+      <div class="keyboard-wrap">
+        <div class="keyboard" id="keyboard" role="group" aria-label="Keyboard mit sieben weißen Tasten und schwarzen Zwischentasten"></div>
+      </div>
+      <div class="action-row">
+        <button class="secondary-button" id="clear-button" type="button">Neu anfangen</button>
+        <div class="action-right">
+          <span class="progress" id="progress">0 / 4 Tasten</span>
+          <button class="primary-button" id="check-button" type="button">Prüfen <span aria-hidden="true">✓</span></button>
+          <button class="primary-button next-button" id="next-button" type="button" hidden>Weiter <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer><span class="footer-note">Kopfhörer auf, Ohren spitzen, los geht’s!</span><span>♪ ♫ ♪</span></footer>
+  </main>
+
+  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
+    <form method="dialog"><button class="close-button" aria-label="Schließen">×</button></form>
+    <div class="share-icon" aria-hidden="true">↗</div>
+    <h2 id="share-title">Spiel teilen</h2>
+    <p>Teile den Link oder lass deine Freunde den QR-Code scannen.</p>
+    <div class="qr-frame"><img id="qr-image" alt="QR-Code zum Öffnen dieses Keyboard-Spiels"></div>
+    <label class="sr-only" for="share-url">Link zum Spiel</label>
+    <div class="link-row"><input id="share-url" type="text" readonly><button id="copy-button" type="button">Kopieren</button></div>
+    <p class="share-note" id="share-note">Der QR-Code öffnet diese Seite. Das Spiel muss dafür online erreichbar sein.</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
